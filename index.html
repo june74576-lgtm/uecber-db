@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UECBER — Gestión</title>
+    <link rel="icon" type="image/svg+xml" href="lg1.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+</head>
+<body>
+<body>
+    <header class="mobile-header">
+        <button id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+        <img src="lg1.svg" alt="" class="logo-movil">
+        <h2 class="titulo-movil">UECBER</h2>
+    </header>
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="lg1.svg" alt="UECBER" class="logo-mark">
+                <h2>UECBER</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-seccion="usuarios">
+                    <i class="fas fa-users"></i><span>Usuarios</span>
+                </button>
+                <button class="nav-item" data-seccion="cursos">
+                    <i class="fas fa-graduation-cap"></i><span>Cursos</span>
+                </button>
+                <button class="nav-item" data-seccion="especialidades">
+                    <i class="fas fa-book"></i><span>Especialidades</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- ============ USUARIOS: LISTA ============ -->
+            <section id="vista-usuarios-lista" class="vista">
+                <header class="vista-header"><h1>Usuarios</h1></header>
+                <div class="barra-acciones">
+                    <div class="buscador-capsula">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="buscar-usuarios" placeholder="Buscar usuarios...">
+                    </div>
+                    <button id="btn-anadir-usuario" class="btn-accion">
+                        <i class="fas fa-plus"></i> Añadir
+                    </button>
+                </div>
+                <div id="lista-usuarios" class="lista-usuarios"></div>
+            </section>
+
+            <!-- ============ USUARIOS: DETALLE ============ -->
+            <section id="vista-usuario-detalle" class="vista oculto">
+                <header class="vista-header">
+                    <button id="btn-volver-detalle" class="btn-volver">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                    <h1>Detalle del Usuario</h1>
+                </header>
+                <div id="detalle-usuario-contenido" class="detalle-card"></div>
+            </section>
+
+            <!-- ============ USUARIOS: FORMULARIO ============ -->
+            <section id="vista-usuarios-formulario" class="vista oculto">
+                <header class="vista-header"><h1 id="titulo-formulario-usuario">Añadir Usuario</h1></header>
+                <form id="formulario-usuario" class="form-card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="primer_nombre">Primer nombre</label>
+                            <input type="text" id="primer_nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="segundo_nombre">Segundo nombre</label>
+                            <input type="text" id="segundo_nombre">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="primer_apellido">Primer apellido</label>
+                            <input type="text" id="primer_apellido">
+                        </div>
+                        <div class="form-group">
+                            <label for="segundo_apellido">Segundo apellido</label>
+                            <input type="text" id="segundo_apellido">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                        <div class="fecha-con-borrar">
+                            <div class="fecha-input-wrapper">
+                                <input type="text" id="fecha_nacimiento" placeholder="Selecciona una fecha" autocomplete="off">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <button type="button" id="btn-borrar-fecha" class="btn-borrar-fecha oculto" title="Borrar fecha">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="separador">
+
+                    <div class="form-group">
+                        <label for="cedula">Cédula</label>
+                        <input type="text" id="cedula">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="switch">
+                            <input type="checkbox" id="es_estudiante">
+                            <span class="switch-slider"></span>
+                        </label>
+                        <label for="es_estudiante">Estudiante</label>
+                    </div>
+
+                    <div class="form-group oculto" id="grupo-curso">
+                        <label for="curso">Curso</label>
+                        <select id="curso">
+                            <option value="">Seleccionar curso...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Foto</label>
+                        <div class="foto-upload-container">
+                            <input type="file" id="input-foto" accept="image/*" hidden>
+                            <button type="button" id="btn-subir-foto" class="btn-foto" title="Seleccionar foto">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <div id="preview-foto" class="foto-preview oculto">
+                                <img id="img-preview" src="" alt="">
+                                <button type="button" id="btn-eliminar-foto" class="btn-eliminar-foto" title="Eliminar foto">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-descartar-usuario" class="btn-secondary">Descartar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ============ CURSOS: LISTA ============ -->
+            <section id="vista-cursos-lista" class="vista oculto">
+                <header class="vista-header"><h1>Cursos</h1></header>
+                <div class="barra-acciones">
+                    <div class="buscador-capsula">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="buscar-cursos" placeholder="Buscar cursos...">
+                    </div>
+                    <button id="btn-anadir-curso" class="btn-accion">
+                        <i class="fas fa-plus"></i> Añadir
+                    </button>
+                </div>
+                <div id="lista-cursos" class="lista-usuarios"></div>
+            </section>
+
+            <!-- ============ CURSOS: FORMULARIO ============ -->
+            <section id="vista-cursos-formulario" class="vista oculto">
+                <header class="vista-header"><h1 id="titulo-formulario-curso">Añadir Curso</h1></header>
+                <form id="formulario-curso" class="form-card">
+                    <div class="form-group">
+                        <label>Nivel</label>
+                        <div class="slider-block">
+                            <input type="range" id="nivel-slider" min="1" max="13" step="1" value="1" class="slider">
+                            <div class="slider-value" id="nivel-label">1er Año</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group oculto" id="grupo-especialidad-curso">
+                        <label for="especialidad-curso">Especialidad</label>
+                        <select id="especialidad-curso">
+                            <option value="">Seleccionar especialidad...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paralelo-curso">Paralelo</label>
+                        <select id="paralelo-curso">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                            <option value="F">F</option>
+                            <option value="G">G</option>
+                            <option value="H">H</option>
+                            <option value="I">I</option>
+                            <option value="J">J</option>
+                        </select>
+                    </div>
+
+                    <div class="preview-curso">
+                        <span class="preview-label">Vista previa</span>
+                        <span id="preview-nombre-curso">1er Año A</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-descartar-curso" class="btn-secondary">Descartar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ============ ESPECIALIDADES: LISTA ============ -->
+            <section id="vista-especialidades-lista" class="vista oculto">
+                <header class="vista-header"><h1>Especialidades</h1></header>
+                <div class="barra-acciones">
+                    <div class="buscador-capsula">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="buscar-especialidades" placeholder="Buscar especialidades...">
+                    </div>
+                    <button id="btn-anadir-especialidad" class="btn-accion">
+                        <i class="fas fa-plus"></i> Añadir
+                    </button>
+                </div>
+                <div id="lista-especialidades" class="lista-usuarios"></div>
+            </section>
+
+            <!-- ============ ESPECIALIDADES: FORMULARIO ============ -->
+            <section id="vista-especialidades-formulario" class="vista oculto">
+                <header class="vista-header"><h1 id="titulo-formulario-especialidad">Añadir Especialidad</h1></header>
+                <form id="formulario-especialidad" class="form-card">
+                    <div class="form-group">
+                        <label for="nombre-especialidad">Nombre</label>
+                        <input type="text" id="nombre-especialidad" placeholder="Ej: Informática">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="btn-descartar-especialidad" class="btn-secondary">Descartar</button>
+                        <button type="submit" class="btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
