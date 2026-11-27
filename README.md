@@ -1,6 +1,6 @@
 # UECBER — Sistema de Gestión
 
-Aplicación web para la gestión de usuarios, cursos y especialidades de la Unidad Educativa Católica Bicentenario "Eugenio Espejo" (UECBER).
+Aplicación web para la gestión de usuarios, cursos y especialidades.
 
 ## ✨ Características
 
@@ -25,7 +25,7 @@ Aplicación web para la gestión de usuarios, cursos y especialidades de la Unid
 
 El sitio está publicado en GitHub Pages:
 
-👉 **https://TU-USUARIO.github.io/uecber-gestion/**
+👉 **https://june74576-lgtm.github.io/uecber-db/**
 
 ## 📁 Estructura del proyecto
 
