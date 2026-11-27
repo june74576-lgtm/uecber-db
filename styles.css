@@ -638,15 +638,28 @@ img.logo-mark {
     box-shadow: var(--shadow-sm);
 }
 
-.detalle-top {
+/* ---------- Detalle de usuario ---------- */
+.detalle-layout {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 32px;
-    margin-bottom: 28px;
+    align-items: stretch;   /* ambas columnas a la misma altura */
 }
 
-.detalle-nombres { flex: 1; min-width: 0; }
+.detalle-columna-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.detalle-columna-foto {
+    flex-shrink: 0;
+    width: 220px;
+    display: flex;
+    align-items: stretch;
+}
+
+.detalle-nombres { min-width: 0; }
 
 .detalle-fila {
     font-size: 1.7rem;
@@ -657,13 +670,14 @@ img.logo-mark {
 }
 
 .detalle-foto {
-    width: 140px;
-    height: 140px;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;      /* evita que se aplaste si hay poco contenido */
     border-radius: 16px;
-    object-fit: cover;
-    flex-shrink: 0;
+    object-fit: cover;      /* recorta la imagen para rellenar sin deformar */
     box-shadow: var(--shadow-md);
     border: 3px solid white;
+    display: block;
 }
 
 .detalle-foto-vacia {
@@ -671,8 +685,12 @@ img.logo-mark {
     place-items: center;
     background: var(--primary-soft);
     color: var(--primary);
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 700;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    border-radius: 16px;
 }
 
 .detalle-separador {
@@ -864,15 +882,35 @@ img.logo-mark {
 
     /* --- Detalle de usuario --- */
     .detalle-card { padding: 24px 20px; }
-    .detalle-top {
-        flex-direction: column-reverse;
+    .detalle-layout {
+        flex-direction: column-reverse;   /* foto arriba en móvil */
         align-items: center;
-        gap: 18px;
+        gap: 20px;
+    }
+    .detalle-columna-info {
+        width: 100%;
         text-align: center;
     }
+    .detalle-columna-foto {
+        width: 180px;
+        height: 180px;
+    }
     .detalle-fila { font-size: 1.3rem; }
-    .detalle-foto { width: 110px; height: 110px; }
-    .detalle-info-row { font-size: 0.92rem; }
+    .detalle-foto {
+        width: 180px;
+        height: 180px;
+        min-height: 0;
+    }
+    .detalle-foto-vacia {
+        width: 180px;
+        height: 180px;
+        min-height: 0;
+        font-size: 2.5rem;
+    }
+    .detalle-info-row {
+        justify-content: center;
+        font-size: 0.92rem;
+    }
 
     /* --- Tooltip de incompleto: se abre con click, no hover --- */
     .warning-wrap .tooltip { max-width: 220px; }

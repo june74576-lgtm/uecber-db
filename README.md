@@ -147,6 +147,6 @@ Proyecto desarrollado como parte de las prácticas profesionales (pasantía) en 
 
 ## 👤 Autor
 
-**[June]**
+**June**
 - Estudiante en prácticas — UECBER
 - GitHub: [@june74576-lgtm](https://github.com/june74576-lgtm)
