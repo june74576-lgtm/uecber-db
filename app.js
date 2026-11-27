@@ -180,25 +180,7 @@ function renderizarUsuarios(usuarios) {
     const cont = $('lista-usuarios');
     cont.innerHTML = '';
     if (usuarios.length === 0) {
-        cont.innerHTML = `
-            <div class="detalle-layout">
-                <div class="detalle-columna-info">
-                    <div class="detalle-nombres">
-                        <div class="detalle-fila">${escapeHTML(linea1)}</div>
-                        <div class="detalle-fila">${escapeHTML(linea2)}</div>
-                    </div>
-                    <hr class="detalle-separador">
-                    <div class="detalle-info">
-                        <div class="detalle-info-row"><i class="fas fa-cake-candles"></i>${fechaRow}</div>
-                        <div class="detalle-info-row"><i class="fas fa-id-card"></i>${cedulaRow}</div>
-                        <div class="detalle-info-row"><i class="fas fa-graduation-cap"></i>${cursoRow}</div>
-                    </div>
-                </div>
-                <div class="detalle-columna-foto">
-                    ${fotoHTML}
-                </div>
-            </div>
-        `;
+        cont.innerHTML = `<div class="empty-state"><i class="fas fa-user-plus"></i>No hay usuarios todavía.<br>Haz clic en "Añadir" para crear el primero.</div>`;
         return;
     }
     usuarios.forEach((u, i) => {
@@ -296,18 +278,22 @@ function renderDetalle(u) {
     else cursoRow = `<span class="detalle-vacio">Estudiante sin curso asignado</span>`;
 
     cont.innerHTML = `
-        <div class="detalle-top">
-            <div class="detalle-nombres">
-                <div class="detalle-fila">${escapeHTML(linea1)}</div>
-                <div class="detalle-fila">${escapeHTML(linea2)}</div>
+        <div class="detalle-layout">
+            <div class="detalle-columna-info">
+                <div class="detalle-nombres">
+                    <div class="detalle-fila">${escapeHTML(linea1)}</div>
+                    <div class="detalle-fila">${escapeHTML(linea2)}</div>
+                </div>
+                <hr class="detalle-separador">
+                <div class="detalle-info">
+                    <div class="detalle-info-row"><i class="fas fa-cake-candles"></i>${fechaRow}</div>
+                    <div class="detalle-info-row"><i class="fas fa-id-card"></i>${cedulaRow}</div>
+                    <div class="detalle-info-row"><i class="fas fa-graduation-cap"></i>${cursoRow}</div>
+                </div>
             </div>
-            ${fotoHTML}
-        </div>
-        <hr class="detalle-separador">
-        <div class="detalle-info">
-            <div class="detalle-info-row"><i class="fas fa-cake-candles"></i>${fechaRow}</div>
-            <div class="detalle-info-row"><i class="fas fa-id-card"></i>${cedulaRow}</div>
-            <div class="detalle-info-row"><i class="fas fa-graduation-cap"></i>${cursoRow}</div>
+            <div class="detalle-columna-foto">
+                ${fotoHTML}
+            </div>
         </div>
     `;
 }
